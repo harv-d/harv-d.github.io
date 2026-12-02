@@ -1,0 +1,133 @@
+<%- include("partials/header.ejs") %>
+
+<body>
+
+    <header class="page-header">
+        <h1>Quote Finder</h1>
+        <p>Discover wisdom from some of history's greatest minds.</p>
+    </header>
+
+    <main class="container">
+
+        <div class="search-grid">
+
+            <!-- Keyword Search -->
+            <section class="search-card">
+                <h2>Search by Keyword</h2>
+                <p>Find quotes containing a specific word or phrase.</p>
+
+                <form action="/searchByKeyword" method="GET">
+
+                    <label for="keyword">Keyword</label>
+
+                    <input type="text" id="keyword" name="keyword"
+                           class="form-control"
+                           placeholder="Enter a keyword" required>
+
+                    <button type="submit" class="btn btn-primary">
+                        Search
+                    </button>
+
+                </form>
+            </section>
+
+            <!-- Author Search -->
+            <section class="search-card">
+                <h2>Search by Author</h2>
+                <p>Explore quotes from your favorite author.</p>
+
+                <form action="/searchByAuthor" method="GET">
+
+                    <label for="authorId">Author</label>
+
+                    <select id="authorId" name="authorId"
+                            class="form-select" required>
+
+                        <option value="">Select an Author</option>
+
+                        <% for (let a of authors) { %>
+                            <option value="<%= a.authorId %>">
+                                <%= a.firstName %> <%= a.lastName %>
+                            </option>
+                        <% } %>
+
+                    </select>
+
+                    <button type="submit" class="btn btn-primary">
+                        Search
+                    </button>
+
+                </form>
+            </section>
+
+            <!-- Category Search -->
+            <section class="search-card">
+                <h2>Search by Category</h2>
+                <p>Discover quotes based on a particular topic.</p>
+
+                <form action="/searchByCategory" method="GET">
+
+                    <label for="category">Category</label>
+
+                    <select id="category" name="category"
+                            class="form-select" required>
+
+                        <option value="">Select a Category</option>
+
+                        <% for (let c of categories) { %>
+                            <option value="<%= c.category %>">
+                                <%= c.category %>
+                            </option>
+                        <% } %>
+
+                    </select>
+
+                    <button type="submit" class="btn btn-primary">
+                        Search
+                    </button>
+
+                </form>
+            </section>
+
+            <!-- Likes Search -->
+            <section class="search-card">
+                <h2>Search by Likes</h2>
+                <p>Find quotes based on their popularity.</p>
+
+                <form action="/searchByLikes" method="GET">
+
+                    <div class="likes-inputs">
+
+                        <div>
+                            <label for="minLikes">Minimum Likes</label>
+                            <input type="number" id="minLikes"
+                                   name="minLikes" min="0"
+                                   class="form-control"
+                                   placeholder="Min" required>
+                        </div>
+
+                        <div>
+                            <label for="maxLikes">Maximum Likes</label>
+                            <input type="number" id="maxLikes"
+                                   name="maxLikes" min="0"
+                                   class="form-control"
+                                   placeholder="Max" required>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Search
+                    </button>
+
+                </form>
+            </section>
+
+        </div>
+
+    </main>
+
+    <%- include("partials/footer.ejs") %>
+
+</body>
+</html>
