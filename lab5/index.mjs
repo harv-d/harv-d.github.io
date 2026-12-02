@@ -134,8 +134,10 @@ app.get("/dbTest", async(req, res) => {
         console.error("Database error:", err);
         res.status(500).send("Database error");
     }
-});//dbTest
+});
 
-app.listen(3000, ()=>{
-    console.log("Express server running")
-})
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});
