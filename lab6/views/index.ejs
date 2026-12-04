@@ -3,123 +3,59 @@
 <body>
 
     <header class="page-header">
-        <h1>Quote Finder</h1>
-        <p>Discover wisdom from some of history's greatest minds.</p>
+        <h1>Quote Manager</h1>
+        <p>Famous Quotes Administration</p>
     </header>
 
     <main class="container">
 
         <div class="search-grid">
 
-            <!-- Keyword Search -->
+            <!-- Add Authors -->
             <section class="search-card">
-                <h2>Search by Keyword</h2>
-                <p>Find quotes containing a specific word or phrase.</p>
+                <h2>Add Authors</h2>
+                <p>Add a new author to the database.</p>
 
-                <form action="/searchByKeyword" method="GET">
-
-                    <label for="keyword">Keyword</label>
-
-                    <input type="text" id="keyword" name="keyword"
-                           class="form-control"
-                           placeholder="Enter a keyword" required>
-
+                <form action="/author/new" method="GET">
                     <button type="submit" class="btn btn-primary">
-                        Search
+                        Add Author
                     </button>
-
                 </form>
             </section>
 
-            <!-- Author Search -->
+            <!-- Add Quotes -->
             <section class="search-card">
-                <h2>Search by Author</h2>
-                <p>Explore quotes from your favorite author.</p>
+                <h2>Add Quotes</h2>
+                <p>Add a new famous quote to the database.</p>
 
-                <form action="/searchByAuthor" method="GET">
-
-                    <label for="authorId">Author</label>
-
-                    <select id="authorId" name="authorId"
-                            class="form-select" required>
-
-                        <option value="">Select an Author</option>
-
-                        <% for (let a of authors) { %>
-                            <option value="<%= a.authorId %>">
-                                <%= a.firstName %> <%= a.lastName %>
-                            </option>
-                        <% } %>
-
-                    </select>
-
+                <form action="/quote/new" method="GET">
                     <button type="submit" class="btn btn-primary">
-                        Search
+                        Add Quote
                     </button>
-
                 </form>
             </section>
 
-            <!-- Category Search -->
+            <!-- List Authors -->
             <section class="search-card">
-                <h2>Search by Category</h2>
-                <p>Discover quotes based on a particular topic.</p>
+                <h2>List Authors</h2>
+                <p>View, update, and delete existing authors.</p>
 
-                <form action="/searchByCategory" method="GET">
-
-                    <label for="category">Category</label>
-
-                    <select id="category" name="category"
-                            class="form-select" required>
-
-                        <option value="">Select a Category</option>
-
-                        <% for (let c of categories) { %>
-                            <option value="<%= c.category %>">
-                                <%= c.category %>
-                            </option>
-                        <% } %>
-
-                    </select>
-
+                <form action="/authors" method="GET">
                     <button type="submit" class="btn btn-primary">
-                        Search
+                        View Authors
                     </button>
-
                 </form>
             </section>
 
-            <!-- Likes Search -->
+            <!-- List Quotes -->
             <section class="search-card">
-                <h2>Search by Likes</h2>
-                <p>Find quotes based on their popularity.</p>
+                <h2>List Quotes</h2>
+                <p>View, update, and delete existing quotes.</p>
 
-                <form action="/searchByLikes" method="GET">
-
-                    <div class="likes-inputs">
-
-                        <div>
-                            <label for="minLikes">Minimum Likes</label>
-                            <input type="number" id="minLikes"
-                                   name="minLikes" min="0"
-                                   class="form-control"
-                                   placeholder="Min" required>
-                        </div>
-
-                        <div>
-                            <label for="maxLikes">Maximum Likes</label>
-                            <input type="number" id="maxLikes"
-                                   name="maxLikes" min="0"
-                                   class="form-control"
-                                   placeholder="Max" required>
-                        </div>
-
-                    </div>
-
+                <form action="/quotes" method="GET">
                     <button type="submit" class="btn btn-primary">
-                        Search
+                        View Quotes
                     </button>
-
                 </form>
             </section>
 
