@@ -1,0 +1,126 @@
+<%- include("partials/header.ejs") %>
+
+<body>
+
+    <header class="page-header">
+        <h1>Update Author</h1>
+        <p>Modify an existing author's information.</p>
+    </header>
+
+    <main class="container">
+
+        <a href="/authors" class="btn btn-outline-secondary mb-4">
+            Back to Authors
+        </a>
+
+        <section class="search-card">
+
+            <h2>Author Information</h2>
+
+            <form method="POST" action="/author/edit">
+
+                <input type="hidden" name="authorId"
+                       value="<%= author.authorId %>">
+
+                <div class="row mb-3">
+
+                    <div class="col-md-6">
+                        <label for="fName">First Name</label>
+                        <input type="text" id="fName" name="fName"
+                               class="form-control" maxlength="25"
+                               value="<%= author.firstName %>" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="lName">Last Name</label>
+                        <input type="text" id="lName" name="lName"
+                               class="form-control" maxlength="25"
+                               value="<%= author.lastName %>" required>
+                    </div>
+
+                </div>
+
+                <div class="row mb-3">
+
+                    <div class="col-md-6">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob" name="dob"
+                               class="form-control"
+                               value="<%= author.dobISO %>" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="dod">Date of Death (Optional)</label>
+                        <input type="date" id="dod" name="dod"
+                               class="form-control"
+                               value="<%= author.dodISO || '' %>">
+                    </div>
+
+                </div>
+
+                <div class="row mb-3">
+
+                    <div class="col-md-6">
+                        <label for="country">Country</label>
+                        <input type="text" id="country" name="country"
+                               class="form-control" maxlength="25"
+                               value="<%= author.country %>" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="sex">Sex</label>
+
+                        <select id="sex" name="sex"
+                                class="form-select" required>
+
+                            <option value="M"
+                                <%= author.sex === "M" ? "selected" : "" %>>
+                                Male
+                            </option>
+
+                            <option value="F"
+                                <%= author.sex === "F" ? "selected" : "" %>>
+                                Female
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+                    <label for="profession">Profession</label>
+                    <input type="text" id="profession" name="profession"
+                           class="form-control" maxlength="50"
+                           value="<%= author.profession %>" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="portrait">Portrait URL</label>
+                    <input type="url" id="portrait" name="portrait"
+                           class="form-control" maxlength="200"
+                           value="<%= author.portrait %>" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="biography">Biography</label>
+                    <textarea id="biography" name="biography"
+                              class="form-control" rows="5"
+                              maxlength="500" required><%= author.biography %></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Update Author
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <%- include("partials/footer.ejs") %>
+
+</body>
+</html>

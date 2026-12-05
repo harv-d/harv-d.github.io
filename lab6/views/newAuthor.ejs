@@ -1,0 +1,112 @@
+<%- include("partials/header.ejs") %>
+
+<body>
+
+    <header class="page-header">
+        <h1>Add Author</h1>
+        <p>Add a new author to the database.</p>
+    </header>
+
+    <main class="container">
+
+        <a href="/" class="btn btn-outline-secondary mb-4">
+            Back to Home
+        </a>
+
+        <section class="search-card">
+
+            <h2>Author Information</h2>
+
+            <% if (typeof message !== "undefined") { %>
+                <div class="alert alert-success">
+                    <%= message %>
+                </div>
+            <% } %>
+
+            <form method="POST" action="/author/new">
+
+                <div class="row mb-3">
+
+                    <div class="col-md-6">
+                        <label for="fName">First Name</label>
+                        <input type="text" id="fName" name="fName"
+                               class="form-control" maxlength="25" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="lName">Last Name</label>
+                        <input type="text" id="lName" name="lName"
+                               class="form-control" maxlength="25" required>
+                    </div>
+
+                </div>
+
+                <div class="row mb-3">
+
+                    <div class="col-md-6">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob" name="dob"
+                               class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="dod">Date of Death (Optional)</label>
+                        <input type="date" id="dod" name="dod"
+                               class="form-control">
+                    </div>
+
+                </div>
+
+                <div class="row mb-3">
+
+                    <div class="col-md-6">
+                        <label for="country">Country</label>
+                        <input type="text" id="country" name="country"
+                               class="form-control" maxlength="25" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="sex">Sex</label>
+                        <select id="sex" name="sex"
+                                class="form-select" required>
+                            <option value="">Select</option>
+                            <option value="M">Male</option>
+                            <option value="F">Female</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+                    <label for="profession">Profession</label>
+                    <input type="text" id="profession" name="profession"
+                           class="form-control" maxlength="50" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="portrait">Portrait URL</label>
+                    <input type="url" id="portrait" name="portrait"
+                           class="form-control" maxlength="200" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="biography">Biography</label>
+                    <textarea id="biography" name="biography"
+                              class="form-control" rows="5"
+                              maxlength="500" required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Add Author
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <%- include("partials/footer.ejs") %>
+
+</body>
+</html>
