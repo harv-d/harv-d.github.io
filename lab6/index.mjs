@@ -154,6 +154,132 @@ app.get("/author/delete", async (req, res) => {
 
 });
 
+//display new quote form
+app.get("/quote/new", async (req, res) => {
+
+    let sql = `SELECT authorId, firstName, lastName
+               FROM q_authors
+               ORDER BY lastName`;
+
+    const [authors] = await pool.query(sql);
+
+    res.render("newQuote", {
+        authors: authors
+    });
+
+});
+
+//add new quote to database
+app.post("/quote/new", async (req, res) => {
+
+    let sql = `INSERT INTO q_quotes
+               (quote, authorId, category, likes)
+               VALUES (?, ?, ?, ?)`;
+
+    let params = [
+        req.body.quote,
+        req.body.authorId,
+        req.body.category,
+        req.body.likes || null
+    ];
+
+    await pool.query(sql, params);
+
+    //retrieve authors for dropdown menu
+    sql = `SELECT authorId, firstName, lastName
+           FROM q_authors
+           ORDER BY lastName`;
+
+    const [authors] = await pool.query(sql);
+
+    res.render("newQuote", {
+        authors: authors,
+        message: "Quote added successfully!"
+    });
+
+});
+
+//display all quotes
+app.get("/quotes", async (req, res) => {
+
+    let sql = `SELECT q_quotes.*, firstName, lastName
+               FROM q_quotes
+               JOIN q_authors
+               ON q_quotes.authorId = q_authors.authorId
+               ORDER BY quoteId DESC`;
+
+    const [rows] = await pool.query(sql);
+
+    res.render("quoteList", {
+        quotes: rows
+    });
+
+});
+
+//display edit quote form
+app.get("/quote/edit", async (req, res) => {
+
+    let quoteId = req.query.quoteId;
+
+    //retrieve selected quote
+    let sql = `SELECT *
+               FROM q_quotes
+               WHERE quoteId = ?`;
+
+    const [quotes] = await pool.query(sql, [quoteId]);
+
+    //retrieve authors for dropdown menu
+    sql = `SELECT authorId, firstName, lastName
+           FROM q_authors
+           ORDER BY lastName`;
+
+    const [authors] = await pool.query(sql);
+
+    res.render("editQuote", {
+        quote: quotes[0],
+        authors: authors
+    });
+
+});
+
+//update existing quote
+app.post("/quote/edit", async (req, res) => {
+
+    let sql = `UPDATE q_quotes
+               SET quote = ?,
+                   authorId = ?,
+                   category = ?,
+                   likes = ?
+               WHERE quoteId = ?`;
+
+    let params = [
+        req.body.quote,
+        req.body.authorId,
+        req.body.category,
+        req.body.likes || null,
+        req.body.quoteId
+    ];
+
+    await pool.query(sql, params);
+
+    res.redirect("/quotes");
+
+});
+
+//delete existing quote
+app.get("/quote/delete", async (req, res) => {
+
+    let quoteId = req.query.quoteId;
+
+    let sql = `DELETE FROM q_quotes
+               WHERE quoteId = ?`;
+
+    await pool.query(sql, [quoteId]);
+
+    res.redirect("/quotes");
+
+});
+
 app.get("/dbTest", async(req, res) => {
    try {
         const [rows] = await pool.query("SELECT CURDATE()");

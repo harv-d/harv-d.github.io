@@ -209,3 +209,44 @@ footer p {
         font-size: 1.1rem;
     }
 }
+
+.table {
+    margin-bottom: 0;
+}
+
+.table th {
+    background-color: #1e293b;
+    color: white;
+    white-space: nowrap;
+}
+
+.table td {
+    vertical-align: middle;
+    padding: 12px;
+}
+
+.table td:last-child {
+    white-space: nowrap;
+}
+
+textarea.form-control {
+    resize: vertical;
+}
+
+.search-card h2 {
+    margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+    .search-card {
+        padding: 15px;
+    }
+
+    .search-card .row > div {
+        margin-bottom: 10px;
+    }
+
+    .table {
+        font-size: 14px;
+    }
+}

@@ -1,0 +1,95 @@
+<%- include("partials/header.ejs") %>
+
+<body>
+
+    <header class="page-header">
+        <h1>Manage Quotes</h1>
+        <p>View, update, and delete existing quotes.</p>
+    </header>
+
+    <main class="container">
+
+        <div class="d-flex justify-content-between mb-4">
+
+            <a href="/" class="btn btn-outline-secondary">
+                Back to Home
+            </a>
+
+            <a href="/quote/new" class="btn btn-primary">
+                Add Quote
+            </a>
+
+        </div>
+
+        <section class="search-card">
+
+            <h2>All Quotes</h2>
+
+            <p><%= quotes.length %> quote(s) found.</p>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Quote</th>
+                            <th>Author</th>
+                            <th>Category</th>
+                            <th>Likes</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <% for (let q of quotes) { %>
+
+                            <tr>
+
+                                <td><%= q.quote %></td>
+
+                                <td>
+                                    <%= q.firstName %>
+                                    <%= q.lastName %>
+                                </td>
+
+                                <td><%= q.category %></td>
+
+                                <td><%= q.likes ?? "N/A" %></td>
+
+                                <td class="text-nowrap">
+
+                                    <a href="/quote/edit?quoteId=<%= q.quoteId %>"
+                                       class="btn btn-outline-primary btn-sm">
+                                        Update
+                                    </a>
+
+                                    <a href="/quote/delete?quoteId=<%= q.quoteId %>"
+                                       class="btn btn-outline-danger btn-sm"
+                                       onclick="return confirmDelete('quote')">
+                                        Delete
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                        <% } %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <%- include("partials/footer.ejs") %>
+
+    <script src="/js/scripts.js"></script>
+
+</body>
+</html>
